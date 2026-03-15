@@ -79,7 +79,7 @@ Doubling the replay buffer from 10,000 to 20,000 provides a larger pool of past 
 
 The environment's reward function is defined as:
 
-$$r = \frac{1}{\max(100 \cdot \lVert \mathbf{p}_{ee} - \mathbf{p}_{obj} \rVert, \; 1)} + \frac{1}{\max(100 \cdot \lVert \mathbf{p}_{obj} - \mathbf{p}_{goal} \rVert, \; 1)}$$
+$$r = \frac{1}{\max(100 \cdot \lVert \mathbf{p}_{ee} - \mathbf{p}_{obj} \rVert, 1)} + \frac{1}{\max(100 \cdot \lVert \mathbf{p}_{obj} - \mathbf{p}_{goal} \rVert, 1)}$$
 
 The first term rewards the end-effector for being close to the object, and the second term rewards the object for being close to the goal. Although both terms are present, the agent primarily learns to maximize the first term by staying near the object, without learning to push it toward the goal. This is likely because the first term is much easier to optimize: the agent has direct control over its end-effector position, whereas moving the object toward the goal requires a sequence of actions. As a result, the agents' behaviors are not satisfactory although the agent appears to have learned a policy.
 
