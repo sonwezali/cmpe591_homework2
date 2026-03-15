@@ -1,0 +1,33 @@
+# HW2 DQN Training Parameters
+# Source: hw2_interact.py (modified)
+# Model: models/hw2_base.pth
+
+# Reinforcement Learning Parameters
+gamma = 0.99                    # Discount factor
+epsilon = 0.9                   # Initial exploration rate
+eps_decay_period = 2500         # Episodes over which epsilon decays
+min_epsilon = 0.05              # Minimum exploration rate
+
+# Optimization Parameters
+learning_rate = 0.0001          # AdamW learning rate
+batch_size = 128                # Replay buffer batch size
+update_freq = 4                 # Training update frequency (steps)
+tau = 0.005                     # Soft update coefficient for target network
+
+# Replay Buffer Parameters
+buffer_length = 10000           # Maximum replay buffer capacity
+
+# Environment Parameters
+n_actions = 8                   # Number of discrete actions
+episode_num = 2500              # Total training episodes
+
+# Network Architecture (DQN_MLP)
+# Input dimension: 6 (high_level_state)
+# Layer 1: Linear(6 -> 256) + LayerNorm + ReLU
+# Layer 2: Linear(256 -> 256) + LayerNorm + ReLU
+# Layer 3: Linear(256 -> 128) + LayerNorm + ReLU
+# Output: Linear(128 -> n_actions)
+
+# Optimizer: AdamW with amsgrad=True
+# Loss Function: SmoothL1Loss (Huber Loss, delta=1)
+# Gradient Clipping: 50 (max norm)
